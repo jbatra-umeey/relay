@@ -4,3 +4,8 @@
 out/
 node_modules/
 *.log
+.relay-*/
+candidate.json
+fault.json
+repeat.json
+calculate.mjs

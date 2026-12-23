@@ -2,13 +2,53 @@
 
 Run a local coding workflow from task planning through human approval. Each worker writes one JavaScript expression. A constrained compiler assembles the functions into a downloadable ES module. A separate worker runs that exact module against a developer-owned test oracle.
 
-**Start with [the interactive replay](recordings/Relay.html)** in a desktop browser. Pick a run at top right, press **Replay run**, then inspect Activity, Tests, Code and Memory. The HTML embeds real traces and replays them at a fixed pace. It performs no inference or writes. The [35-second walkthrough](recordings/Relay-Walkthrough.mp4) shows a browser-driven approval and a blocked fault with edited timing, without audio.
+**Download [the interactive replay](recordings/Relay.html)** with GitHub’s Download raw file button and open it in a desktop browser. Pick a run at top right, press **Replay run**, then inspect Activity, Tests, Code and Memory. The HTML embeds real traces and replays them at a fixed pace. It performs no inference or writes. The [35-second walkthrough](recordings/Relay-Walkthrough.mp4) shows a browser-driven approval and a blocked fault with edited timing, without audio.
+
+## Explore the system
+
+| Goal | Start here |
+| --- | --- |
+| Follow one request from the UI to memory | [Execution sequence, delegation and parallel timing](docs/runtime.md) |
+| Understand the six stages or add a task | [Architecture and task schema](docs/architecture.md) |
+| Run a guided experiment | [Four hands-on labs](docs/labs.md) |
+| Drive Relay from a script | [HTTP reference](docs/api.md) · [Runnable client](examples/client.mjs) |
+| Inspect repair, review and memory | [Decision rules and trade-offs](docs/decisions.md) |
+| Switch models or deploy locally | [Provider and deployment diagrams](docs/deployment.md) · [Operations](docs/operations.md) |
+
+~~~mermaid
+flowchart TD
+  UI["Browser console"] <-->|HTTP| API["Node server"]
+  API --> E["Workflow engine"]
+  C["Task catalog"] --> E
+  E <-->|Role prompts| P["Model adapter"]
+  P <--> L["Local or compatible LLM"]
+  E <-->|Module and test cases| V["Verification worker"]
+  E --> G{"All tests and both votes?"}
+  G -->|Yes| H["Human decision"]
+  H --> M["Memory"]
+  G -->|No| M
+  M --> DB[("SQLite")]
+  DB --> F["CLAUDE.md"]
+  DB -->|Recent lessons| E
+~~~
+
+## What the reviewer sees
+
+This mobile startup module converts seconds to milliseconds and subtracts an 800 ms budget. At 1.4 seconds, the expected overrun is 600 ms. All six tests passed, so the operator can inspect the source and decide whether to approve it.
+
+![Relay dashboard showing six passing tests, generated JavaScript and approval controls](docs/images/review.png)
+
+**What happens when both model reviewers get it wrong?** The injected fault below earned both votes but failed every test. Relay blocked the module at 20/100. [Reproduce this failure](docs/labs.md#2-block-an-incorrect-module).
+
+![Blocked run with expected and actual results for six failed startup latency cases](docs/images/blocked.png)
 
 ## Run real inference
 
-Use Node.js 24+, Bash, curl and a CPU build of [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) with llama-server on PATH. Tested with Node 24.24 and llama.cpp b13665 on Linux x64. No npm packages or paid keys are required. Run from the extracted relay directory.
+Use Node.js 24+, Bash, curl and a CPU build of [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) with llama-server on PATH. Tested with Node 24.24 and llama.cpp b13665 on Linux x64. No npm packages or paid keys are required. Clone the repository or use the extracted relay directory.
 
 ~~~bash
+git clone https://github.com/jbatra-umeey/relay.git
+cd relay
 node --test
 bash local.sh
 ~~~
