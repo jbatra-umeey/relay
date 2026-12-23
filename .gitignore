@@ -1,0 +1,6 @@
+.env
+.models/
+.relay/
+out/
+node_modules/
+*.log

@@ -1,0 +1,627 @@
+[
+  {
+    "id": "adf048d2-7372-40f9-b0e8-4592a444264e",
+    "key": "latency",
+    "fault": false,
+    "model": "relay",
+    "state": "approved",
+    "started": 1798043252044,
+    "events": [
+      {
+        "stage": 1,
+        "message": "Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.",
+        "ms": 1
+      },
+      {
+        "stage": 1,
+        "message": "Planner · convert (817 ms)",
+        "ms": 818
+      },
+      {
+        "stage": 2,
+        "message": "Parallel jobs started · convert + overrun",
+        "ms": 818
+      },
+      {
+        "stage": 2,
+        "message": "overrun · x - 800 (1034 ms)",
+        "ms": 1854
+      },
+      {
+        "stage": 2,
+        "message": "convert · x * 1000 (1097 ms)",
+        "ms": 1916
+      },
+      {
+        "stage": 3,
+        "message": "Executing the compiled module in a fresh worker",
+        "ms": 1917
+      },
+      {
+        "stage": 3,
+        "message": "6 of 6 end-to-end tests passed.",
+        "ms": 2156
+      },
+      {
+        "stage": 3,
+        "message": "Verifier · correct (1306 ms)",
+        "ms": 3469
+      },
+      {
+        "stage": 4,
+        "message": "Judge · accept (1280 ms)",
+        "ms": 4750
+      },
+      {
+        "stage": 4,
+        "message": "Score 100/100 · 100 required",
+        "ms": 4751
+      },
+      {
+        "stage": 5,
+        "message": "Verified module ready for inspection",
+        "ms": 4751
+      },
+      {
+        "stage": 5,
+        "message": "Browser test · approved",
+        "ms": 5262
+      },
+      {
+        "stage": 6,
+        "message": "Memory · Check the operation order against the brief before composing functions.",
+        "ms": 6105
+      },
+      {
+        "stage": 6,
+        "message": "Recorded in CLAUDE.md · approved",
+        "ms": 6105
+      }
+    ],
+    "tokens": 687,
+    "order": [
+      "convert",
+      "overrun"
+    ],
+    "rows": [
+      {
+        "input": 0,
+        "expected": -800,
+        "actual": -800,
+        "pass": true
+      },
+      {
+        "input": 0.8,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "input": 1.4,
+        "expected": 600,
+        "actual": 600,
+        "pass": true
+      },
+      {
+        "input": 2.9,
+        "expected": 2100,
+        "actual": 2100,
+        "pass": true
+      },
+      {
+        "input": 0.5,
+        "expected": -300,
+        "actual": -300,
+        "pass": true
+      },
+      {
+        "input": 10,
+        "expected": 9200,
+        "actual": 9200,
+        "pass": true
+      }
+    ],
+    "score": 100,
+    "source": "const stepconvert = x => x * 1000;\nconst stepoverrun = x => x - 800;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepoverrun(stepconvert(x));\n}\n",
+    "digest": "b342db2332ac50808b413fc4231c036ec14a48660130ff7f59c163bf9f10057d",
+    "decision": "approved",
+    "lesson": "Check the operation order against the brief before composing functions."
+  },
+  {
+    "id": "3c9fceb6-7ba2-48a1-9394-6c100a47f635",
+    "key": "latency",
+    "fault": false,
+    "model": "relay",
+    "state": "review",
+    "started": 1798043111027,
+    "events": [
+      {
+        "stage": 1,
+        "message": "Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.",
+        "ms": 0
+      },
+      {
+        "stage": 1,
+        "message": "Planner · convert (567 ms)",
+        "ms": 568
+      },
+      {
+        "stage": 2,
+        "message": "Parallel jobs started · convert + overrun",
+        "ms": 568
+      },
+      {
+        "stage": 2,
+        "message": "overrun · x - 800 (811 ms)",
+        "ms": 1380
+      },
+      {
+        "stage": 2,
+        "message": "convert · x * 1000 (831 ms)",
+        "ms": 1400
+      },
+      {
+        "stage": 3,
+        "message": "Executing the compiled module in a fresh worker",
+        "ms": 1400
+      },
+      {
+        "stage": 3,
+        "message": "6 of 6 end-to-end tests passed.",
+        "ms": 1488
+      },
+      {
+        "stage": 3,
+        "message": "Verifier · correct (695 ms)",
+        "ms": 2183
+      },
+      {
+        "stage": 4,
+        "message": "Judge · accept (738 ms)",
+        "ms": 2921
+      },
+      {
+        "stage": 4,
+        "message": "Score 100/100 · 100 required",
+        "ms": 2921
+      },
+      {
+        "stage": 5,
+        "message": "Verified module ready for inspection",
+        "ms": 2922
+      }
+    ],
+    "tokens": 558,
+    "order": [
+      "convert",
+      "overrun"
+    ],
+    "rows": [
+      {
+        "input": 0,
+        "expected": -800,
+        "actual": -800,
+        "pass": true
+      },
+      {
+        "input": 0.8,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "input": 1.4,
+        "expected": 600,
+        "actual": 600,
+        "pass": true
+      },
+      {
+        "input": 2.9,
+        "expected": 2100,
+        "actual": 2100,
+        "pass": true
+      },
+      {
+        "input": 0.5,
+        "expected": -300,
+        "actual": -300,
+        "pass": true
+      },
+      {
+        "input": 10,
+        "expected": 9200,
+        "actual": 9200,
+        "pass": true
+      }
+    ],
+    "score": 100,
+    "source": "const stepconvert = x => x * 1000;\nconst stepoverrun = x => x - 800;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepoverrun(stepconvert(x));\n}\n",
+    "digest": "b342db2332ac50808b413fc4231c036ec14a48660130ff7f59c163bf9f10057d"
+  },
+  {
+    "id": "d58fb98d-5e48-4c4f-9624-d38488188445",
+    "key": "checkout",
+    "fault": false,
+    "model": "relay",
+    "state": "rejected",
+    "started": 1798043113949,
+    "events": [
+      {
+        "stage": 1,
+        "message": "Double the unit price for two items, then subtract a flat 5 dollar coupon. Unit prices start at 3 dollars.",
+        "ms": 0
+      },
+      {
+        "stage": 1,
+        "message": "Planner · coupon (432 ms)",
+        "ms": 432
+      },
+      {
+        "stage": 2,
+        "message": "Parallel jobs started · coupon + subtotal",
+        "ms": 432
+      },
+      {
+        "stage": 2,
+        "message": "subtotal · 2 * x (916 ms)",
+        "ms": 1352
+      },
+      {
+        "stage": 2,
+        "message": "coupon · x - 5 (950 ms)",
+        "ms": 1382
+      },
+      {
+        "stage": 2,
+        "message": "subtotal retry · x * 2 (563 ms)",
+        "ms": 1915
+      },
+      {
+        "stage": 3,
+        "message": "Executing the compiled module in a fresh worker",
+        "ms": 1915
+      },
+      {
+        "stage": 3,
+        "message": "Initial order coupon → subtotal failed. Reversed composition passed all checks.",
+        "ms": 2038
+      },
+      {
+        "stage": 3,
+        "message": "6 of 6 end-to-end tests passed.",
+        "ms": 2038
+      },
+      {
+        "stage": 3,
+        "message": "Verifier · correct (644 ms)",
+        "ms": 2682
+      },
+      {
+        "stage": 4,
+        "message": "Judge · accept (683 ms)",
+        "ms": 3365
+      },
+      {
+        "stage": 4,
+        "message": "Score 100/100 · 100 required",
+        "ms": 3365
+      },
+      {
+        "stage": 5,
+        "message": "Verified module ready for inspection",
+        "ms": 3365
+      },
+      {
+        "stage": 5,
+        "message": "Demo script · rejected",
+        "ms": 3365
+      },
+      {
+        "stage": 6,
+        "message": "Memory · Check the operation order against the brief before composing functions.",
+        "ms": 4078
+      },
+      {
+        "stage": 6,
+        "message": "Recorded in CLAUDE.md · rejected",
+        "ms": 4079
+      }
+    ],
+    "tokens": 707,
+    "order": [
+      "subtotal",
+      "coupon"
+    ],
+    "repair": "Initial order coupon → subtotal failed. Reversed composition passed all checks.",
+    "rows": [
+      {
+        "input": 3,
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "input": 4,
+        "expected": 3,
+        "actual": 3,
+        "pass": true
+      },
+      {
+        "input": 10,
+        "expected": 15,
+        "actual": 15,
+        "pass": true
+      },
+      {
+        "input": 12.5,
+        "expected": 20,
+        "actual": 20,
+        "pass": true
+      },
+      {
+        "input": 50,
+        "expected": 95,
+        "actual": 95,
+        "pass": true
+      },
+      {
+        "input": 1000,
+        "expected": 1995,
+        "actual": 1995,
+        "pass": true
+      }
+    ],
+    "score": 100,
+    "source": "const stepsubtotal = x => x * 2;\nconst stepcoupon = x => x - 5;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepcoupon(stepsubtotal(x));\n}\n",
+    "digest": "992af6e56a83271f5063643d28ded002a8430fff04462217fdb5732a838a9c2f",
+    "decision": "rejected",
+    "lesson": "Check the operation order against the brief before composing functions."
+  },
+  {
+    "id": "eceef42a-aa61-41d6-a40b-371d57df0541",
+    "key": "fleet",
+    "fault": false,
+    "model": "relay",
+    "state": "review",
+    "started": 1798043118028,
+    "events": [
+      {
+        "stage": 1,
+        "message": "Add 10 km to the route for a detour, then multiply by 3 for three vehicles.",
+        "ms": 0
+      },
+      {
+        "stage": 1,
+        "message": "Planner · fleet (414 ms)",
+        "ms": 414
+      },
+      {
+        "stage": 2,
+        "message": "Parallel jobs started · fleet + detour",
+        "ms": 414
+      },
+      {
+        "stage": 2,
+        "message": "fleet · 3x (645 ms)",
+        "ms": 1059
+      },
+      {
+        "stage": 2,
+        "message": "detour · x + 10 (970 ms)",
+        "ms": 1384
+      },
+      {
+        "stage": 2,
+        "message": "fleet retry · x * 3 (438 ms)",
+        "ms": 1498
+      },
+      {
+        "stage": 3,
+        "message": "Executing the compiled module in a fresh worker",
+        "ms": 1498
+      },
+      {
+        "stage": 3,
+        "message": "Initial order fleet → detour failed. Reversed composition passed all checks.",
+        "ms": 1634
+      },
+      {
+        "stage": 3,
+        "message": "6 of 6 end-to-end tests passed.",
+        "ms": 1634
+      },
+      {
+        "stage": 3,
+        "message": "Verifier · correct (756 ms)",
+        "ms": 2390
+      },
+      {
+        "stage": 4,
+        "message": "Judge · accept (678 ms)",
+        "ms": 3068
+      },
+      {
+        "stage": 4,
+        "message": "Score 100/100 · 100 required",
+        "ms": 3068
+      },
+      {
+        "stage": 5,
+        "message": "Verified module ready for inspection",
+        "ms": 3068
+      }
+    ],
+    "tokens": 585,
+    "order": [
+      "detour",
+      "fleet"
+    ],
+    "repair": "Initial order fleet → detour failed. Reversed composition passed all checks.",
+    "rows": [
+      {
+        "input": 0,
+        "expected": 30,
+        "actual": 30,
+        "pass": true
+      },
+      {
+        "input": 1,
+        "expected": 33,
+        "actual": 33,
+        "pass": true
+      },
+      {
+        "input": 2.5,
+        "expected": 37.5,
+        "actual": 37.5,
+        "pass": true
+      },
+      {
+        "input": 10,
+        "expected": 60,
+        "actual": 60,
+        "pass": true
+      },
+      {
+        "input": 100,
+        "expected": 330,
+        "actual": 330,
+        "pass": true
+      },
+      {
+        "input": 1000,
+        "expected": 3030,
+        "actual": 3030,
+        "pass": true
+      }
+    ],
+    "score": 100,
+    "source": "const stepdetour = x => x + 10;\nconst stepfleet = x => x * 3;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepfleet(stepdetour(x));\n}\n",
+    "digest": "56e17a950e7150282b8b8be6254234e16b842372dea711ea0f3ddc1b7917763c"
+  },
+  {
+    "id": "af2ffa9f-8ce0-41c5-af1d-e4fa73adf0dd",
+    "key": "latency",
+    "fault": true,
+    "model": "relay",
+    "state": "blocked",
+    "started": 1798043121096,
+    "events": [
+      {
+        "stage": 1,
+        "message": "Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.",
+        "ms": 0
+      },
+      {
+        "stage": 1,
+        "message": "Planner · convert (441 ms)",
+        "ms": 441
+      },
+      {
+        "stage": 2,
+        "message": "Parallel jobs started · convert + overrun",
+        "ms": 441
+      },
+      {
+        "stage": 2,
+        "message": "convert · x * 1000 (355 ms)",
+        "ms": 796
+      },
+      {
+        "stage": 2,
+        "message": "overrun · x - 800 (355 ms)",
+        "ms": 796
+      },
+      {
+        "stage": 2,
+        "message": "Fault injection · first expression replaced with x + 999",
+        "ms": 796
+      },
+      {
+        "stage": 3,
+        "message": "Executing the compiled module in a fresh worker",
+        "ms": 796
+      },
+      {
+        "stage": 3,
+        "message": "0 of 6 end-to-end tests passed.",
+        "ms": 863
+      },
+      {
+        "stage": 3,
+        "message": "Verifier · correct (489 ms)",
+        "ms": 1352
+      },
+      {
+        "stage": 4,
+        "message": "Judge · accept (494 ms)",
+        "ms": 1846
+      },
+      {
+        "stage": 4,
+        "message": "Score 20/100 · 100 required",
+        "ms": 1846
+      },
+      {
+        "stage": 5,
+        "message": "Review skipped · gate closed",
+        "ms": 1846
+      },
+      {
+        "stage": 6,
+        "message": "Memory · Check the operation order against the brief before composing functions. (772 ms)",
+        "ms": 2619
+      },
+      {
+        "stage": 6,
+        "message": "Recorded in CLAUDE.md · blocked",
+        "ms": 2619
+      }
+    ],
+    "tokens": 702,
+    "order": [
+      "convert",
+      "overrun"
+    ],
+    "rows": [
+      {
+        "input": 0,
+        "expected": -800,
+        "actual": 199,
+        "pass": false
+      },
+      {
+        "input": 0.8,
+        "expected": 0,
+        "actual": 199.79999999999995,
+        "pass": false
+      },
+      {
+        "input": 1.4,
+        "expected": 600,
+        "actual": 200.39999999999998,
+        "pass": false
+      },
+      {
+        "input": 2.9,
+        "expected": 2100,
+        "actual": 201.89999999999998,
+        "pass": false
+      },
+      {
+        "input": 0.5,
+        "expected": -300,
+        "actual": 199.5,
+        "pass": false
+      },
+      {
+        "input": 10,
+        "expected": 9200,
+        "actual": 209,
+        "pass": false
+      }
+    ],
+    "score": 20,
+    "lesson": "Check the operation order against the brief before composing functions."
+  }
+]

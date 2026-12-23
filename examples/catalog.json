@@ -1,0 +1,53 @@
+{
+  "latency": {
+    "title": "Mobile latency budget",
+    "brief": "Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.",
+    "unit": "seconds",
+    "steps": {
+      "convert": ["Multiply x by 1000", "x * 1000", "x / 1000", "x + 1000"],
+      "overrun": ["Subtract 800 from x", "x - 800", "x + 800", "x * 800"]
+    },
+    "tests": [
+      [0, -800],
+      [0.8, 0],
+      [1.4, 600],
+      [2.9, 2100],
+      [0.5, -300],
+      [10, 9200]
+    ]
+  },
+  "checkout": {
+    "title": "Checkout discount",
+    "brief": "Double the unit price for two items, then subtract a flat 5 dollar coupon. Unit prices start at 3 dollars.",
+    "unit": "USD",
+    "steps": {
+      "subtotal": ["Multiply x by 2", "x * 2", "x + 2", "x / 2"],
+      "coupon": ["Subtract 5 from x", "x - 5", "x + 5", "x * 5"]
+    },
+    "tests": [
+      [3, 1],
+      [4, 3],
+      [10, 15],
+      [12.5, 20],
+      [50, 95],
+      [1000, 1995]
+    ]
+  },
+  "fleet": {
+    "title": "Fleet distance",
+    "brief": "Add 10 km to the route for a detour, then multiply by 3 for three vehicles.",
+    "unit": "km",
+    "steps": {
+      "detour": ["Add 10 to x", "x + 10", "x - 10", "x * 10"],
+      "fleet": ["Multiply x by 3", "x * 3", "x + 3", "x / 3"]
+    },
+    "tests": [
+      [0, 30],
+      [1, 33],
+      [2.5, 37.5],
+      [10, 60],
+      [100, 330],
+      [1000, 3030]
+    ]
+  }
+}

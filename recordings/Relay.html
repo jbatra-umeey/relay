@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Relay · Agent console</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #172439;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main,
+    header > div {
+      max-width: 1140px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    header {
+      background: #112338;
+      color: white;
+    }
+    header > div,
+    .row,
+    nav,
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      height: 74px;
+    }
+    header b {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    header svg {
+      width: 34px;
+    }
+    .spacer {
+      flex: 1;
+    }
+    header small {
+      color: #8ee7ce;
+    }
+    small,
+    .mono,
+    code,
+    pre,
+    time {
+      font:
+        12px/1.6 ui-monospace,
+        monospace;
+    }
+    main {
+      padding-top: 32px;
+      padding-bottom: 60px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1.1px;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    p,
+    label,
+    small {
+      color: #58697d;
+    }
+    button,
+    select {
+      font: inherit;
+      border: 1px solid #ced6df;
+      border-radius: 8px;
+      background: white;
+      padding: 10px 14px;
+      color: inherit;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:hover,
+    select:hover {
+      border-color: #007560;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .accent {
+      background: #006c58;
+      border-color: #006c58;
+      color: white;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #dfe4e9;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 3px #17243904;
+    }
+    .controls {
+      margin: 22px 0;
+      padding: 18px 22px;
+    }
+    .controls p {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    input {
+      accent-color: #007560;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 335px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .pad {
+      padding: 20px 22px;
+    }
+    .stage {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 20px;
+      position: relative;
+      border-top: 1px solid #edf0f4;
+    }
+    .stage span {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      background: #edf1f6;
+      color: #62758a;
+      font-weight: 600;
+    }
+    .stage small {
+      display: block;
+    }
+    .done span,
+    .badge {
+      background: #dff6ee;
+      color: #00654f;
+    }
+    .active {
+      background: #effaf7;
+      box-shadow: inset 3px 0 #008668;
+    }
+    .active span {
+      background: #007560;
+      color: white;
+    }
+    .bad span,
+    .bad.badge {
+      background: #ffebe6;
+      color: #a43d20;
+    }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stats div {
+      padding: 15px 20px;
+    }
+    .stats b {
+      display: block;
+      font-size: 25px;
+      letter-spacing: -0.7px;
+    }
+    nav {
+      padding: 0 20px;
+      gap: 20px;
+      border-bottom: 1px solid #e4e8ee;
+    }
+    nav button {
+      border: 0;
+      border-radius: 0;
+      padding: 15px 0;
+      font-size: 14px;
+      color: #647489;
+    }
+    nav button.on {
+      box-shadow: inset 0 -3px #008668;
+      color: #006c58;
+    }
+    pre {
+      background: #12263a;
+      color: #bdf7e8;
+      padding: 20px;
+      border-radius: 10px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .actions {
+      margin-top: 18px;
+    }
+    .event {
+      display: flex;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ecf0f4;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    time {
+      min-width: 58px;
+      color: #54728b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th,
+    td {
+      padding: 10px 5px;
+      border-bottom: 1px solid #e6eaf0;
+    }
+    .note {
+      margin: 12px 0;
+      color: #855120;
+      font-size: 14px;
+    }
+    .foot {
+      margin-top: 18px;
+    }
+    #notice {
+      color: #a4391c;
+    }
+    .digest {
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #007560;
+    }
+    @media (max-width: 790px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      main,
+      header > div {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .stats div {
+        padding: 10px;
+      }
+      .stats b {
+        font-size: 20px;
+      }
+      .stats {
+        gap: 6px;
+      }
+      .pad {
+        padding: 16px;
+      }
+      nav {
+        gap: 12px;
+      }
+      header > div {
+        gap: 8px;
+      }
+      header small {
+        font-size: 10px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+      .stage {
+        padding: 9px 16px;
+      }
+      .controls {
+        padding: 14px;
+      }
+      header .mono {
+        display: none;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <svg viewBox="0 0 36 34" fill="none" stroke="#76e7c4" stroke-width="4">
+        <path d="M2 17h7l8-11h10M9 17l8 11h10M19 17h15" /></svg
+      ><b>Relay</b><span class="mono"> / AGENT CONSOLE</span
+      ><span class="spacer"></span><small id="mode"></small>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <h1>Workflow inspector</h1>
+      <span class="spacer"></span
+      ><select id="history" aria-label="Run history"></select>
+    </div>
+    <div class="panel controls">
+      <div class="row">
+        <select id="scenario" aria-label="Example"></select
+        ><label id="inject"
+          ><input type="checkbox" id="fault" /> Inject a bug</label
+        ><span class="spacer"></span
+        ><button class="accent" id="start">Run workflow</button>
+      </div>
+      <p id="brief"></p>
+    </div>
+    <p id="notice" role="alert"></p>
+    <div class="grid">
+      <section class="panel">
+        <div class="pad row">
+          <h2>Pipeline</h2>
+          <span class="spacer"></span><span id="status" class="badge"></span>
+        </div>
+        <div id="stages"></div>
+      </section>
+      <section>
+        <div class="stats" id="stats"></div>
+        <div class="panel">
+          <nav id="nav"></nav>
+          <div class="pad" id="view"></div>
+        </div>
+      </section>
+    </div>
+    <p class="foot"><small id="meta"></small></p>
+  </main>
+  <script type="module">
+    const trace = {"model":"relay","catalog":{"latency":{"title":"Mobile latency budget","brief":"Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.","unit":"seconds","steps":{"convert":["Multiply x by 1000","x * 1000","x / 1000","x + 1000"],"overrun":["Subtract 800 from x","x - 800","x + 800","x * 800"]},"tests":[[0,-800],[0.8,0],[1.4,600],[2.9,2100],[0.5,-300],[10,9200]]},"checkout":{"title":"Checkout discount","brief":"Double the unit price for two items, then subtract a flat 5 dollar coupon. Unit prices start at 3 dollars.","unit":"USD","steps":{"subtotal":["Multiply x by 2","x * 2","x + 2","x / 2"],"coupon":["Subtract 5 from x","x - 5","x + 5","x * 5"]},"tests":[[3,1],[4,3],[10,15],[12.5,20],[50,95],[1000,1995]]},"fleet":{"title":"Fleet distance","brief":"Add 10 km to the route for a detour, then multiply by 3 for three vehicles.","unit":"km","steps":{"detour":["Add 10 to x","x + 10","x - 10","x * 10"],"fleet":["Multiply x by 3","x * 3","x + 3","x / 3"]},"tests":[[0,30],[1,33],[2.5,37.5],[10,60],[100,330],[1000,3030]]}},"runs":[{"id":"adf048d2-7372-40f9-b0e8-4592a444264e","key":"latency","fault":false,"model":"relay","state":"approved","started":1798043252044,"events":[{"stage":1,"message":"Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.","ms":1},{"stage":1,"message":"Planner · convert (817 ms)","ms":818},{"stage":2,"message":"Parallel jobs started · convert + overrun","ms":818},{"stage":2,"message":"overrun · x - 800 (1034 ms)","ms":1854},{"stage":2,"message":"convert · x * 1000 (1097 ms)","ms":1916},{"stage":3,"message":"Executing the compiled module in a fresh worker","ms":1917},{"stage":3,"message":"6 of 6 end-to-end tests passed.","ms":2156},{"stage":3,"message":"Verifier · correct (1306 ms)","ms":3469},{"stage":4,"message":"Judge · accept (1280 ms)","ms":4750},{"stage":4,"message":"Score 100/100 · 100 required","ms":4751},{"stage":5,"message":"Verified module ready for inspection","ms":4751},{"stage":5,"message":"Browser test · approved","ms":5262},{"stage":6,"message":"Memory · Check the operation order against the brief before composing functions.","ms":6105},{"stage":6,"message":"Recorded in CLAUDE.md · approved","ms":6105}],"tokens":687,"order":["convert","overrun"],"rows":[{"input":0,"expected":-800,"actual":-800,"pass":true},{"input":0.8,"expected":0,"actual":0,"pass":true},{"input":1.4,"expected":600,"actual":600,"pass":true},{"input":2.9,"expected":2100,"actual":2100,"pass":true},{"input":0.5,"expected":-300,"actual":-300,"pass":true},{"input":10,"expected":9200,"actual":9200,"pass":true}],"score":100,"source":"const stepconvert = x => x * 1000;\nconst stepoverrun = x => x - 800;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepoverrun(stepconvert(x));\n}\n","digest":"b342db2332ac50808b413fc4231c036ec14a48660130ff7f59c163bf9f10057d","decision":"approved","lesson":"Check the operation order against the brief before composing functions."},{"id":"3c9fceb6-7ba2-48a1-9394-6c100a47f635","key":"latency","fault":false,"model":"relay","state":"review","started":1798043111027,"events":[{"stage":1,"message":"Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.","ms":0},{"stage":1,"message":"Planner · convert (567 ms)","ms":568},{"stage":2,"message":"Parallel jobs started · convert + overrun","ms":568},{"stage":2,"message":"overrun · x - 800 (811 ms)","ms":1380},{"stage":2,"message":"convert · x * 1000 (831 ms)","ms":1400},{"stage":3,"message":"Executing the compiled module in a fresh worker","ms":1400},{"stage":3,"message":"6 of 6 end-to-end tests passed.","ms":1488},{"stage":3,"message":"Verifier · correct (695 ms)","ms":2183},{"stage":4,"message":"Judge · accept (738 ms)","ms":2921},{"stage":4,"message":"Score 100/100 · 100 required","ms":2921},{"stage":5,"message":"Verified module ready for inspection","ms":2922}],"tokens":558,"order":["convert","overrun"],"rows":[{"input":0,"expected":-800,"actual":-800,"pass":true},{"input":0.8,"expected":0,"actual":0,"pass":true},{"input":1.4,"expected":600,"actual":600,"pass":true},{"input":2.9,"expected":2100,"actual":2100,"pass":true},{"input":0.5,"expected":-300,"actual":-300,"pass":true},{"input":10,"expected":9200,"actual":9200,"pass":true}],"score":100,"source":"const stepconvert = x => x * 1000;\nconst stepoverrun = x => x - 800;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepoverrun(stepconvert(x));\n}\n","digest":"b342db2332ac50808b413fc4231c036ec14a48660130ff7f59c163bf9f10057d"},{"id":"d58fb98d-5e48-4c4f-9624-d38488188445","key":"checkout","fault":false,"model":"relay","state":"rejected","started":1798043113949,"events":[{"stage":1,"message":"Double the unit price for two items, then subtract a flat 5 dollar coupon. Unit prices start at 3 dollars.","ms":0},{"stage":1,"message":"Planner · coupon (432 ms)","ms":432},{"stage":2,"message":"Parallel jobs started · coupon + subtotal","ms":432},{"stage":2,"message":"subtotal · 2 * x (916 ms)","ms":1352},{"stage":2,"message":"coupon · x - 5 (950 ms)","ms":1382},{"stage":2,"message":"subtotal retry · x * 2 (563 ms)","ms":1915},{"stage":3,"message":"Executing the compiled module in a fresh worker","ms":1915},{"stage":3,"message":"Initial order coupon → subtotal failed. Reversed composition passed all checks.","ms":2038},{"stage":3,"message":"6 of 6 end-to-end tests passed.","ms":2038},{"stage":3,"message":"Verifier · correct (644 ms)","ms":2682},{"stage":4,"message":"Judge · accept (683 ms)","ms":3365},{"stage":4,"message":"Score 100/100 · 100 required","ms":3365},{"stage":5,"message":"Verified module ready for inspection","ms":3365},{"stage":5,"message":"Demo script · rejected","ms":3365},{"stage":6,"message":"Memory · Check the operation order against the brief before composing functions.","ms":4078},{"stage":6,"message":"Recorded in CLAUDE.md · rejected","ms":4079}],"tokens":707,"order":["subtotal","coupon"],"repair":"Initial order coupon → subtotal failed. Reversed composition passed all checks.","rows":[{"input":3,"expected":1,"actual":1,"pass":true},{"input":4,"expected":3,"actual":3,"pass":true},{"input":10,"expected":15,"actual":15,"pass":true},{"input":12.5,"expected":20,"actual":20,"pass":true},{"input":50,"expected":95,"actual":95,"pass":true},{"input":1000,"expected":1995,"actual":1995,"pass":true}],"score":100,"source":"const stepsubtotal = x => x * 2;\nconst stepcoupon = x => x - 5;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepcoupon(stepsubtotal(x));\n}\n","digest":"992af6e56a83271f5063643d28ded002a8430fff04462217fdb5732a838a9c2f","decision":"rejected","lesson":"Check the operation order against the brief before composing functions."},{"id":"eceef42a-aa61-41d6-a40b-371d57df0541","key":"fleet","fault":false,"model":"relay","state":"review","started":1798043118028,"events":[{"stage":1,"message":"Add 10 km to the route for a detour, then multiply by 3 for three vehicles.","ms":0},{"stage":1,"message":"Planner · fleet (414 ms)","ms":414},{"stage":2,"message":"Parallel jobs started · fleet + detour","ms":414},{"stage":2,"message":"fleet · 3x (645 ms)","ms":1059},{"stage":2,"message":"detour · x + 10 (970 ms)","ms":1384},{"stage":2,"message":"fleet retry · x * 3 (438 ms)","ms":1498},{"stage":3,"message":"Executing the compiled module in a fresh worker","ms":1498},{"stage":3,"message":"Initial order fleet → detour failed. Reversed composition passed all checks.","ms":1634},{"stage":3,"message":"6 of 6 end-to-end tests passed.","ms":1634},{"stage":3,"message":"Verifier · correct (756 ms)","ms":2390},{"stage":4,"message":"Judge · accept (678 ms)","ms":3068},{"stage":4,"message":"Score 100/100 · 100 required","ms":3068},{"stage":5,"message":"Verified module ready for inspection","ms":3068}],"tokens":585,"order":["detour","fleet"],"repair":"Initial order fleet → detour failed. Reversed composition passed all checks.","rows":[{"input":0,"expected":30,"actual":30,"pass":true},{"input":1,"expected":33,"actual":33,"pass":true},{"input":2.5,"expected":37.5,"actual":37.5,"pass":true},{"input":10,"expected":60,"actual":60,"pass":true},{"input":100,"expected":330,"actual":330,"pass":true},{"input":1000,"expected":3030,"actual":3030,"pass":true}],"score":100,"source":"const stepdetour = x => x + 10;\nconst stepfleet = x => x * 3;\n\nexport function calculate(x) {\n  if (!Number.isFinite(x)) throw new TypeError(\"Expected a finite number\");\n  return stepfleet(stepdetour(x));\n}\n","digest":"56e17a950e7150282b8b8be6254234e16b842372dea711ea0f3ddc1b7917763c"},{"id":"af2ffa9f-8ce0-41c5-af1d-e4fa73adf0dd","key":"latency","fault":true,"model":"relay","state":"blocked","started":1798043121096,"events":[{"stage":1,"message":"Convert seconds to milliseconds by multiplying by 1000, then subtract the 800 ms startup budget. Preserve negative headroom.","ms":0},{"stage":1,"message":"Planner · convert (441 ms)","ms":441},{"stage":2,"message":"Parallel jobs started · convert + overrun","ms":441},{"stage":2,"message":"convert · x * 1000 (355 ms)","ms":796},{"stage":2,"message":"overrun · x - 800 (355 ms)","ms":796},{"stage":2,"message":"Fault injection · first expression replaced with x + 999","ms":796},{"stage":3,"message":"Executing the compiled module in a fresh worker","ms":796},{"stage":3,"message":"0 of 6 end-to-end tests passed.","ms":863},{"stage":3,"message":"Verifier · correct (489 ms)","ms":1352},{"stage":4,"message":"Judge · accept (494 ms)","ms":1846},{"stage":4,"message":"Score 20/100 · 100 required","ms":1846},{"stage":5,"message":"Review skipped · gate closed","ms":1846},{"stage":6,"message":"Memory · Check the operation order against the brief before composing functions. (772 ms)","ms":2619},{"stage":6,"message":"Recorded in CLAUDE.md · blocked","ms":2619}],"tokens":702,"order":["convert","overrun"],"rows":[{"input":0,"expected":-800,"actual":199,"pass":false},{"input":0.8,"expected":0,"actual":199.79999999999995,"pass":false},{"input":1.4,"expected":600,"actual":200.39999999999998,"pass":false},{"input":2.9,"expected":2100,"actual":201.89999999999998,"pass":false},{"input":0.5,"expected":-300,"actual":199.5,"pass":false},{"input":10,"expected":9200,"actual":209,"pass":false}],"score":20,"lesson":"Check the operation order against the brief before composing functions."}],"label":"Qwen2.5-Coder 0.5B Instruct Q4_K_M"}
+    const $ = (id) => document.getElementById(id);
+    const esc = (x) =>
+      String(x)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    const names = [
+      "Orchestrator",
+      "Parallel workers",
+      "Verifier",
+      "Evals + judge",
+      "Human review",
+      "Memory",
+    ];
+    const hints = [
+      "Order the two tasks",
+      "Generate JavaScript",
+      "Execute end-to-end tests",
+      "Require a perfect score",
+      "Inspect verified output",
+      "Update CLAUDE.md",
+    ];
+    let data = trace,
+      selected,
+      tab = "Activity",
+      timer,
+      preview,
+      last = "";
+    function current() {
+      return (
+        preview || data.runs.find((r) => r.id === selected) || data.runs[0]
+      );
+    }
+    function choose(r) {
+      clearInterval(timer);
+      preview = null;
+      selected = r?.id;
+      tab = r?.source ? "Code" : "Activity";
+      if (r) {
+        $("scenario").value = r.key;
+        $("fault").checked = r.fault;
+      }
+      render();
+    }
+    function render() {
+      const r = current(),
+        state = r?.state || "idle",
+        rows = r?.rows,
+        step = r?.events.at(-1)?.stage || 0;
+      $("history").innerHTML = data.runs
+        .map(
+          (t) =>
+            '<option value="' +
+            t.id +
+            '" ' +
+            (r?.id === t.id ? "selected" : "") +
+            ">" +
+            esc(t.key) +
+            (t.fault ? " · fault" : "") +
+            " / " +
+            t.state +
+            " / " +
+            t.id.slice(0, 6) +
+            "</option>",
+        )
+        .join("");
+      $("history").hidden = !data.runs.length;
+      $("brief").textContent = data.catalog[$("scenario").value].brief;
+      $("mode").textContent =
+        (trace ? "RECORDED RUN" : "LOCAL SESSION") + " · " + data.model;
+      $("start").disabled = !!data.busy;
+      $("status").textContent = state === "review" ? "Awaiting review" : state;
+      $("status").className =
+        "badge " +
+        (["blocked", "error", "rejected"].includes(state) ? "bad" : "");
+      $("stages").innerHTML = names
+        .map((name, i) => {
+          const n = i + 1;
+          const cls =
+            (state === "blocked" && n === 4) ||
+            (state === "error" && n === step)
+              ? "bad"
+              : state === "blocked" && n === 5
+                ? ""
+                : step === n &&
+                    ["review", "running", "recording"].includes(state)
+                  ? "active"
+                  : step >= n
+                    ? "done"
+                    : "";
+          return (
+            '<div class="stage ' +
+            cls +
+            '"><span>' +
+            (cls === "done" ? "✓" : cls === "bad" ? "×" : n) +
+            "</span><div><b>" +
+            name +
+            "</b><small>" +
+            (state === "blocked" && n === 5 ? "Skipped" : hints[i]) +
+            "</small></div></div>"
+          );
+        })
+        .join("");
+      $("stats").innerHTML = [
+        [
+          "Tests passed",
+          rows ? rows.filter((x) => x.pass).length + " / " + rows.length : "—",
+        ],
+        ["Score", r?.score == null ? "—" : r.score + " / 100"],
+        ["Tokens", r?.tokens ?? "—"],
+      ]
+        .map(
+          ([k, v]) =>
+            '<div class="panel"><small>' +
+            k +
+            "</small><b>" +
+            esc(v) +
+            "</b></div>",
+        )
+        .join("");
+      $("nav").innerHTML = ["Activity", "Tests", "Code", "Memory"]
+        .map(
+          (t) =>
+            '<button class="' +
+            (t === tab ? "on" : "") +
+            '">' +
+            t +
+            "</button>",
+        )
+        .join("");
+      $("meta").textContent = trace
+        ? "Recorded inference · " +
+          (trace.label || trace.model) +
+          " · Replay uses saved events. Decisions are read-only."
+        : "Model endpoint configured on the server · Evidence stored locally in SQLite";
+      const view = $("view");
+      if (!r) {
+        view.innerHTML =
+          "<h2>Ready to run</h2><p>Choose an example above to start two coding workers.</p>";
+        return;
+      }
+      const intro =
+        "<h2>" +
+        esc(data.catalog[r.key].title) +
+        (r.fault ? " · fault injected" : "") +
+        "</h2>";
+      if (tab === "Activity")
+        view.innerHTML =
+          intro +
+          [...r.events]
+            .reverse()
+            .map(
+              (e) =>
+                '<div class="event"><time>' +
+                (e.ms / 1000).toFixed(2) +
+                " s</time>" +
+                esc(e.message) +
+                "</div>",
+            )
+            .join("");
+      if (tab === "Tests")
+        view.innerHTML =
+          intro +
+          (rows
+            ? '<p class="note">' +
+              esc(r.repair || "") +
+              "</p><table><tr><th>Input</th><th>Expected</th><th>Actual</th><th>Result</th></tr>" +
+              rows
+                .map(
+                  (x) =>
+                    "<tr><td>" +
+                    x.input +
+                    "</td><td>" +
+                    x.expected +
+                    "</td><td>" +
+                    x.actual +
+                    "</td><td>" +
+                    (x.pass ? "✓ Pass" : "× Fail") +
+                    "</td></tr>",
+                )
+                .join("") +
+              "</table>"
+            : "<p>Waiting for the verifier.</p>");
+      if (tab === "Memory")
+        view.innerHTML =
+          "<h2>CLAUDE.md</h2>" +
+          (r.lesson
+            ? "<pre>" +
+              esc(
+                [
+                  r.key + " · " + state,
+                  r.repair,
+                  r.rows
+                    ?.filter((x) => !x.pass)
+                    .slice(0, 1)
+                    .map(
+                      (x) =>
+                        "Input " +
+                        x.input +
+                        " expected " +
+                        x.expected +
+                        " received " +
+                        x.actual,
+                    )
+                    .join(""),
+                  r.lesson,
+                ]
+                  .filter(Boolean)
+                  .join("\n"),
+              ) +
+              "</pre>"
+            : "<p>Memory is written after a decision or a blocked run.</p>");
+      if (tab === "Code") {
+        view.innerHTML =
+          intro +
+          (r.source
+            ? "<pre>" +
+              esc(r.source) +
+              '</pre><small class="digest">SHA-256 · ' +
+              esc(r.digest) +
+              "</small>"
+            : "<p>Only verified modules are available for review.</p>");
+        if (trace && r.source)
+          view.insertAdjacentHTML(
+            "beforeend",
+            '<p class="foot">Read-only trace · Open the live console to review a new run.</p>',
+          );
+        if (state === "review" && !trace) {
+          view.insertAdjacentHTML(
+            "beforeend",
+            '<div class="actions"><button class="accent" id="approve">Approve module</button><button id="reject">Reject</button></div>',
+          );
+          for (const action of ["approve", "reject"])
+            $(action).onclick = () =>
+              post("/review", {
+                id: r.id,
+                digest: r.digest,
+                decision: action === "approve" ? "approved" : "rejected",
+              });
+        }
+        if (state === "approved" && !trace)
+          view.insertAdjacentHTML(
+            "beforeend",
+            '<div class="actions"><a download="calculate.mjs" href="data:text/javascript;charset=utf-8,' +
+              encodeURIComponent(r.source) +
+              '">Download calculate.mjs</a></div>',
+          );
+      }
+    }
+    async function refresh(force = false) {
+      try {
+        const raw = await (await fetch("/api")).text();
+        if (raw === last && !force) return;
+        last = raw;
+        data = JSON.parse(raw);
+        if (!$("scenario").options.length) setup();
+        const r = current();
+        if (
+          r?.state === "review" &&
+          tab === "Activity" &&
+          r.id === selected &&
+          force === false
+        )
+          tab = "Code";
+        if (!selected) choose(r);
+        else render();
+      } catch {
+        $("notice").textContent = "Cannot reach Relay. Check the local server.";
+      }
+    }
+    async function post(path, body) {
+      $("notice").textContent = "";
+      try {
+        const response = await fetch(path, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Relay": data.token,
+          },
+          body: JSON.stringify(body),
+        });
+        const result = await response.json();
+        if (!response.ok) throw Error(result);
+        selected = result.id;
+        tab = path === "/run" ? "Activity" : "Memory";
+        await refresh(true);
+      } catch (e) {
+        $("notice").textContent = e.message;
+      }
+    }
+    function replay() {
+      const r = data.runs.find((t) => t.id === selected);
+      clearInterval(timer);
+      tab = "Activity";
+      let i = 0;
+      function tick() {
+        if (i >= r.events.length) {
+          choose(r);
+          return;
+        }
+        const events = r.events.slice(0, ++i),
+          s = events.at(-1).stage;
+        preview = {
+          ...r,
+          state: "running",
+          events,
+          source: null,
+          lesson: null,
+          rows: s >= 4 ? r.rows : null,
+          score: s >= 5 ? r.score : null,
+          tokens: null,
+          repair: null,
+        };
+        render();
+      }
+      timer = setInterval(tick, 560);
+      tick();
+    }
+    function setup() {
+      $("scenario").innerHTML = Object.entries(data.catalog)
+        .map(
+          ([k, s]) =>
+            '<option value="' + esc(k) + '">' + esc(s.title) + "</option>",
+        )
+        .join("");
+      $("history").onchange = (e) =>
+        choose(data.runs.find((r) => r.id === e.target.value));
+      $("nav").onclick = (e) => {
+        if (e.target.tagName === "BUTTON") {
+          tab = e.target.textContent;
+          render();
+        }
+      };
+      $("scenario").onchange = () =>
+        trace
+          ? choose(data.runs.find((r) => r.key === $("scenario").value))
+          : render();
+      if (trace) {
+        $("inject").hidden = true;
+        $("start").textContent = "Replay run";
+        $("start").onclick = replay;
+        choose(data.runs[0]);
+      } else
+        $("start").onclick = () =>
+          post("/run", { key: $("scenario").value, fault: $("fault").checked });
+    }
+    if (trace) setup();
+    else {
+      await refresh();
+      setInterval(() => refresh(), 450);
+    }
+  </script>
+</html>
